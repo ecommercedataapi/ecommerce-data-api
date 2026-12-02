@@ -4,8 +4,10 @@
 
 ```bash
 ecomdata login
+ecomdata login --manual
 ecomdata account
 ecomdata doctor
+ecomdata skill install
 ecomdata update --check
 ecomdata update
 ecomdata logout
@@ -16,8 +18,10 @@ ecomdata mcp status
 ecomdata mcp uninstall --client codex
 ```
 
-`ecomdata login` displays the API key creation page and requests the key through
-a secure local prompt. Never ask the user to send the key in chat.
+`ecomdata login` starts browser device authorization (prints a verification URL
+and code, waits for approval in the browser, and saves the credential locally
+without printing the key). Use `ecomdata login --manual` only when a browser is
+unavailable. Never ask the user to send the key in chat.
 
 The default installer installs the Skill, CLI, and local MCP configuration for
 the selected supported client. Use `--skip-mcp` on macOS/Linux or `-SkipMcp` on

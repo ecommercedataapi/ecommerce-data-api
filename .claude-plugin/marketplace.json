@@ -1,6 +1,6 @@
 {
   "name": "ecommerce-data-api",
-  "description": "Amazon seller data for Claude Code: remote MCP server and Agent Skill",
+  "description": "Amazon & multi-platform ecommerce data for Claude Code: 200+ MCP tools and Agent Skill",
   "owner": {
     "name": "Ecommerce Data API",
     "url": "https://ecommercedataapi.com"
@@ -9,7 +9,7 @@
     {
       "name": "ecommerce-data-api",
       "source": "./plugins/ecommerce-data-api",
-      "description": "Amazon product, keyword, sales estimate, reverse ASIN, market and trademark data for agents"
+      "description": "Amazon, Walmart, TikTok Shop, Meta Ad Library, 1688, Shopee, Temu, Google, and social data API for AI agents (200+ MCP tools)"
     }
   ]
 }

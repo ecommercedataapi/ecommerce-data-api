@@ -56,6 +56,11 @@ Watched fields are `price`, `coupon`, `bsr_rank`, `rating`, `ratings` and
 `sellers`. A `from` or `to` of `null` means the value was not observed. It never
 means zero, so do not report it as a price drop to zero or a lost rank.
 
+Since the November 2026 data upgrade the product details operation no longer
+returns `coupon` or `sellers`, so both stay `null`. A change from a value to
+`null` on these two fields is the upgrade, not a removed coupon or a seller
+leaving the listing.
+
 `signal: lowest_stored_price` means the price is below every earlier
 observation stored on this machine. The baseline is only as long as the
 watchlist has been running. It is not a historical low for the product.

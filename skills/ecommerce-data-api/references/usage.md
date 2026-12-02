@@ -45,7 +45,11 @@ When the user asks to integrate Ecommerce Data API into code:
 2. Use the server-side `ECOMMERCE_DATA_API_KEY` environment variable.
 3. Send `Authorization: Bearer <key>` or `X-API-Key: <key>`.
 4. Implement types from the live Catalog or OpenAPI document.
-5. Handle non-2xx responses, `request_id`, error codes, and HTTP 429.
+5. Handle non-2xx responses, `request_id`, error codes, and HTTP 429. Each
+   account allows up to 5 concurrent in-flight requests by default; cap batch
+   concurrency at 5 and honor `Retry-After` on `429 CONCURRENCY_LIMIT_EXCEEDED`.
+   A 200 with `data: null` carries a no-data `code` (`RESULT_NOT_FOUND`,
+   `ASIN_NOT_FOUND`) instead of `error`.
 6. Add focused tests without placing a real key in fixtures or snapshots.
 7. Run a live request only when a key is already configured and network access
    is allowed.

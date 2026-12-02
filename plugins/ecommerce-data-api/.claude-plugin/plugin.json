@@ -1,7 +1,7 @@
 {
   "name": "ecommerce-data-api",
-  "version": "1.0.0",
-  "description": "Amazon seller data for agents: product research, sales estimates, keyword search volume, reverse ASIN, competitors, reviews, market statistics and global trademarks. Bundles the remote MCP server and the Agent Skill.",
+  "version": "2.0.0",
+  "description": "Amazon & multi-platform ecommerce data for AI agents (200+ MCP tools): Amazon, Walmart, TikTok Shop, Meta Ad Library, 1688, Shopee, Temu, eBay, Etsy, Shopify, Google, YouTube, Instagram, Reddit, and X. Bundles the remote MCP server and Agent Skill.",
   "author": {
     "name": "Ecommerce Data API",
     "url": "https://ecommercedataapi.com"
@@ -11,13 +11,25 @@
   "license": "MIT",
   "keywords": [
     "amazon",
+    "amazon-mcp",
     "ecommerce",
-    "seller",
+    "walmart",
+    "tiktok-shop",
+    "meta-ad-library",
+    "1688",
+    "shopee",
+    "temu",
+    "ebay",
+    "etsy",
+    "shopify",
+    "youtube",
+    "instagram",
+    "reddit",
+    "google-trends",
     "product-research",
     "keyword-research",
     "reverse-asin",
     "sales-estimate",
-    "trademark",
     "mcp"
   ],
   "privacyPolicyUrl": "https://ecommercedataapi.com/en/privacy-policy",

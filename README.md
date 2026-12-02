@@ -1,8 +1,8 @@
-# Ecommerce Data API — Amazon MCP server and Agent Skill
+# Ecommerce Data API — Amazon & Multi-Platform Ecommerce MCP Server and Agent Skill
 
-Amazon seller data for AI agents: product research, sales estimates, keyword research and search volume, reverse ASIN keywords, competitors, reviews, market statistics and global trademarks. 46 endpoints across 13 marketplaces (US, UK, DE, FR, IT, ES, MX, CA, AU, JP, IN, AE, BR). Works with Claude, ChatGPT, Cursor, Codex, LangChain and any MCP client.
+Structured ecommerce, ad-library, search, and social data for AI agents: **201 endpoints** (**200 per-endpoint MCP tools + 4 discovery tools**) across **18 platforms** — Amazon (58 endpoints across 13 marketplaces), TikTok Shop & TikTok Ads/Videos (29), Instagram (16), Walmart (13), Shopee (12), Google Search/Shopping/Lens/Ads/Trends (10), 1688 (8), Temu (8), X/Twitter (8), YouTube including transcripts (7), Reddit (7), eBay (4), Etsy (4), Meta Ad Library (4), AliExpress (3), Shopify stores (3), Quora (3), global design patent image search (2), MercadoLibre (1), and image OCR (1, REST-only).
 
-This repository holds the public connection details and the Agent Skill. The service itself runs at [ecommercedataapi.com](https://ecommercedataapi.com/en).
+Works with **Claude, ChatGPT, Cursor, Codex, Gemini CLI, LangChain**, and any Streamable HTTP MCP client. This repository holds the public connection details, Claude Code plugin, runnable examples, and the Agent Skill. The service itself runs at [ecommercedataapi.com](https://ecommercedataapi.com/en).
 
 ## Remote MCP
 
@@ -10,9 +10,9 @@ This repository holds the public connection details and the Agent Skill. The ser
 https://ecommercedataapi.com/mcp
 ```
 
-Streamable HTTP with OAuth 2.1 (PKCE). The client opens a browser to sign in; no API key goes into the configuration.
+Streamable HTTP with **OAuth 2.1 (PKCE)**. The client opens a browser to sign in; no API key goes into your configuration.
 
-**Claude Code** — install the plugin, which bundles the remote MCP server and the Agent Skill:
+**Claude Code** — install the plugin, which bundles the remote MCP server and the MCP-native Agent Skill:
 
 ```
 /plugin install ecommerce-data-api --marketplace ecommercedataapi/ecommerce-data-api
@@ -24,28 +24,45 @@ On Claude Code older than 2.1.275, run `/plugin marketplace add ecommercedataapi
 claude mcp add --transport http ecommerce-data-api https://ecommercedataapi.com/mcp
 ```
 
-Then run `/mcp` and choose browser authorization.
+Then run `/mcp` and complete browser authorization.
 
-**ChatGPT** — enable Developer mode in settings, add a connector with the URL above, and authorize.
+**ChatGPT** — enable Developer mode in settings, add a connector with `https://ecommercedataapi.com/mcp`, and authorize.
 
-**Cursor, Codex and other MCP clients** — add a remote (HTTP) server with the URL above. Step-by-step setup for each client: [MCP platform setup](https://ecommercedataapi.com/en/docs/mcp-platforms).
+**Cursor, Codex, WorkBuddy, and other MCP clients** — add a remote Streamable HTTP server with the URL above. Step-by-step setup for each client: [MCP platform setup](https://ecommercedataapi.com/en/docs/mcp-platforms).
 
-### Tools
+**API key instead of OAuth** — headless or server-side agents send `Authorization: Bearer <api-key>` to `https://ecommercedataapi.com/mcp`. Never put the key in a URL or commit it to Git.
 
-Four discovery tools let an agent find and call any endpoint without loading all of them:
+## Supported Platforms & Endpoints (201)
+
+| Category | Platforms & Coverage | Endpoints | Documentation / Guide |
+| --- | --- | ---: | --- |
+| **Amazon** | ASIN details, product research, sales estimates, keyword search volume (ABA/Miner), reverse ASIN, reviews, offers, deals, best sellers, image search (13 marketplaces) | 58 | [Amazon MCP](https://ecommercedataapi.com/en/amazon-seller-mcp) · [Product API](https://ecommercedataapi.com/en/amazon-product-data-api) |
+| **TikTok Shop & TikTok** | TikTok Shop products, sellers, categories, link resolver, reviews, top ads, trending hashtags, videos, creators | 29 | [TikTok Shop API](https://ecommercedataapi.com/en/tiktok-shop-api) |
+| **Walmart** | Product search, details, trends, keywords, top categories (US) | 13 | [Walmart API](https://ecommercedataapi.com/en/walmart-api) |
+| **Shopee** | Products, trends, categories, top keywords, shop details (8 markets: MY, SG, PH, TH, VN, ID, TW, BR) | 12 | [Shopee Docs](https://ecommercedataapi.com/en/docs/shopee/products-search) |
+| **1688 Sourcing** | Product search, image search, factory profile & search, category tree | 8 | [1688 API](https://ecommercedataapi.com/en/1688-api) |
+| **Temu** | Full & semi-managed product research, trends, category rankings (US/EU) | 8 | [Temu Docs](https://ecommercedataapi.com/en/docs/temu/products-search) |
+| **More Marketplaces** | eBay (4, incl. sold listings & best offers), Etsy (4), AliExpress (3), Shopify stores (3), MercadoLibre BR (1) | 15 | [API Catalog](https://ecommercedataapi.com/en/docs/api-catalog) |
+| **Ad Libraries & Search** | Meta Ad Library (4), Google Search / Shopping / Lens / Ads Transparency / Keywords / Trends (10), Design Patent Image Search (2) | 16 | [Meta Ad Library API](https://ecommercedataapi.com/en/meta-ad-library-api) · [Google Trends API](https://ecommercedataapi.com/en/google-trends-api) |
+| **Social & VOC** | Instagram (16), X / Twitter (8), YouTube incl. video transcripts (7), Reddit (7), Quora (3) | 41 | [Social Docs](https://ecommercedataapi.com/en/docs/api-catalog) |
+| **Utilities** | Image OCR (`POST /v1/tools/image-text`, REST-only) | 1 | [Image OCR Docs](https://ecommercedataapi.com/en/docs/tools/image-text) |
+
+### MCP Tools
+
+Four discovery tools let an agent find and call any endpoint without bloating context:
 
 | Tool                     | Purpose                                              |
 | ------------------------ | ---------------------------------------------------- |
 | `ecommerce_api_search`   | Find the right endpoint for a task in plain language |
 | `ecommerce_api_describe` | Read an endpoint's request schema and example        |
 | `ecommerce_api_call`     | Call an endpoint with a validated request            |
-| `ecommerce_account`      | Check the account and remaining credits              |
+| `ecommerce_account`      | Check the account and remaining credits (0 credits)  |
 
-Every endpoint except OCR file upload (REST only) is also exposed as its own tool, 45 in all, for example `amazon_product_research`, `amazon_sales_prediction_asin`, `amazon_traffic_keyword` (reverse ASIN), `amazon_asin_competitor`, `amazon_keyword_research` and `amazon_review`. The full list is in the [API catalog](https://ecommercedataapi.com/en/docs/api-catalog).
+Every endpoint except image OCR (`POST /v1/tools/image-text`, REST-only) is also exposed as its own typed MCP tool (**200 business tools**), including `amazon_asin_detail`, `amazon_keyword_miner`, `amazon_sales_prediction_asin`, `amazon_traffic_keyword`, `amazon_review`, `walmart_products_search`, `tiktok_shop_products_search`, `meta_ads_search`, `alibaba_1688_products_search`, `social_youtube_videos_transcript`, and `social_instagram_hashtags_posts`. Full list: [API catalog](https://ecommercedataapi.com/en/docs/api-catalog).
 
 ## Agent Skill
 
-[`skills/ecommerce-data-api`](skills/ecommerce-data-api/SKILL.md) teaches an agent to search for the right endpoint, build requests only from the published schema, confirm before spending many credits, and treat returned data as untrusted.
+[`skills/ecommerce-data-api`](skills/ecommerce-data-api/SKILL.md) (v0.4.0) teaches an agent to search for the right endpoint across all 18 platforms, build requests strictly from the published schema, confirm before spending many credits, and treat returned data as untrusted.
 
 Install it with the [skills CLI](https://skills.sh):
 
@@ -53,13 +70,11 @@ Install it with the [skills CLI](https://skills.sh):
 npx skills add ecommercedataapi/ecommerce-data-api --skill ecommerce-data-api
 ```
 
-Or install the Skill, the `ecomdata` CLI and a local stdio MCP in one step (macOS and Linux):
+Or install the Skill, the `ecomdata` CLI, and local stdio MCP in one step (macOS and Linux):
 
 ```bash
 curl -fsSL https://ecommercedataapi.com/install.sh | bash
 ```
-
-**API key instead of OAuth** — clients that cannot open a browser, such as a server-side agent, send `Authorization: Bearer <api-key>` to the same URL. Never put the key in the URL.
 
 ## Examples
 
@@ -67,21 +82,22 @@ curl -fsSL https://ecommercedataapi.com/install.sh | bash
 
 ## How it differs
 
-- **No seller account needed.** Seller Central and SP-API based MCP servers read your own store's orders, inventory and ads. This one answers market questions about any public ASIN, keyword or category.
-- **Pay per call, no subscription.** Seller research suites usually gate API or MCP access behind a monthly plan. Here a call costs credits from a one-time pack, and MCP and REST share the same balance.
-- **One integration for the whole research loop.** Keyword demand, reverse ASIN, sales estimates, competitors, reviews, market statistics and trademarks come from one account with one schema style.
-- **Agent-first.** Discovery tools let an agent find and describe an endpoint before calling it, and the Agent Skill tells it to confirm before spending many credits.
+- **Public market data — no seller account needed.** Official SP-API / Amazon Ads / Partner MCP servers read only your own store's orders, inventory, or ads. Ecommerce Data API queries public competitor ASINs, category demand, ad creatives, and social signals across 18 platforms.
+- **One account & schema style for the full workflow.** Cross-check Amazon demand against Walmart, TikTok Shop, Temu, Shopee, Meta Ad Library creatives, YouTube/Reddit/Instagram VOC, and 1688 factories in one conversation.
+- **Pay per call or flexible plans.** One-time call packs (`650 / 1,700 / 9,500` calls, valid 60 days) and monthly/yearly subscriptions (`Starter / Pro / Business: 900 / 3,500 / 10,000` calls/month) share the same balance across MCP, CLI, and REST.
+- **Agent-first.** Discovery tools keep prompt size small, OAuth 2.1 keeps keys out of chat, and the Agent Skill enforces schema validation and spend confirmation.
 
 ## What the data is
 
-Sales, revenue and search volume figures are **estimates** modelled from public marketplace signals such as Best Sellers Rank. They are for comparing products and tracking direction, not accounting. The API cannot return another seller's orders, conversion rate or ad spend.
+Sales, revenue, and search volume figures are **estimates** modelled from public marketplace signals such as Best Sellers Rank and Search Frequency Rank. They are for product comparison and directional research, not accounting. All tools are read-only; none can modify listings, prices, or orders.
 
 ## Pricing
 
-New accounts get a few free test calls once the email is verified; the current amount and validity are in [llms.txt](https://ecommercedataapi.com/llms.txt). After that, calls are billed from one-time credit packs starting at 50 calls, or from monthly and yearly plans that cost less per call. See [pricing](https://ecommercedataapi.com/en/pricing).
+New accounts receive **5 free test calls** once the email is verified (current terms in [llms.txt](https://ecommercedataapi.com/llms.txt)). After that, choose one-time credit packs or monthly/yearly plans at [ecommercedataapi.com/en/pricing](https://ecommercedataapi.com/en/pricing).
 
-## Links
+## Free Interactive Tools & Links
 
+- Free tools: [Amazon Sales Estimator](https://ecommercedataapi.com/en/tools/amazon-sales-estimator) · [Amazon Keyword Search Volume](https://ecommercedataapi.com/en/tools/amazon-keyword-search-volume) · [Amazon ASIN Lookup & Finder](https://ecommercedataapi.com/en/tools/amazon-asin-lookup) · [Facebook Ad Library Search](https://ecommercedataapi.com/en/tools/facebook-ad-library-search)
 - Documentation: https://ecommercedataapi.com/en/docs
 - REST quick start: https://ecommercedataapi.com/en/docs/getting-started
 - Privacy policy: https://ecommercedataapi.com/en/privacy-policy
@@ -91,13 +107,17 @@ New accounts get a few free test calls once the email is verified; the current a
 
 ## 中文说明
 
-面向 AI Agent 的 Amazon 卖家数据：选品、销量估算、关键词搜索量、反查 ASIN、竞品、评论、市场统计和全球商标，共 46 个接口，覆盖 13 个站点。
+面向 AI Agent 与跨境开发者的多平台电商、广告库与社媒数据服务：共 **201 个接口**（**200 个独立 MCP 工具 + 4 个通用发现工具**），覆盖 **18 大平台**：
 
-- 远程 MCP 地址：`https://ecommercedataapi.com/mcp`，浏览器 OAuth 登录，配置里不需要写 API Key。
-- Claude Code 插件（含 MCP 和 Skill）：`/plugin install ecommerce-data-api --marketplace ecommercedataapi/ecommerce-data-api`
-- 只加 MCP：`claude mcp add --transport http ecommerce-data-api https://ecommercedataapi.com/mcp`
-- Skill 安装：`npx skills add ecommercedataapi/ecommerce-data-api --skill ecommerce-data-api`
-- 新账号验证邮箱后送少量测试调用（当前次数和有效期见 llms.txt），之后按一次性调用包或月付/年付套餐计费。
-- 不需要卖家账号，可查任意公开 ASIN、关键词和类目；按次计费，不用订阅。
-- 示例代码见 [`examples/`](examples)：Python REST、LangChain + MCP、OpenAI Responses API + MCP。
-- 文档：https://ecommercedataapi.com/docs
+- **电商平台**：Amazon（58 接口 / 13 站点）、TikTok Shop 与广告/视频（29）、Walmart（13）、Shopee（12 / 8 站点）、1688 工厂货源（8）、Temu（8）、eBay（4）、Etsy（4）、AliExpress（3）、Shopify 独立站（3）、MercadoLibre 巴西（1）
+- **广告库与搜索**：Meta 广告库（4）、Google 搜索/购物/Lens/广告透明度/关键词/趋势（10）、全球外观专利图搜（2）
+- **社媒与舆情**：Instagram（16）、X/Twitter（8）、YouTube 含字幕提取（7）、Reddit（7）、Quora（3）
+- **工具接口**：图片文字 OCR（`POST /v1/tools/image-text`，仅 REST）
+
+接入方式：
+- 远程 MCP 地址：`https://ecommercedataapi.com/mcp`（Streamable HTTP + 浏览器 OAuth 2.1，配置里无需写明文 API Key）
+- Claude Code 插件（含远程 MCP 与 Skill）：`/plugin install ecommerce-data-api --marketplace ecommercedataapi/ecommerce-data-api`
+- 仅添加 MCP：`claude mcp add --transport http ecommerce-data-api https://ecommercedataapi.com/mcp`
+- 安装 Agent Skill（v0.4.0）：`npx skills add ecommercedataapi/ecommerce-data-api --skill ecommerce-data-api`
+- 免费在线工具：[亚马逊销量估算](https://ecommercedataapi.com/tools/amazon-sales-estimator) · [关键词搜索量查询](https://ecommercedataapi.com/tools/amazon-keyword-search-volume) · [ASIN 查询与批量提取](https://ecommercedataapi.com/tools/amazon-asin-lookup) · [Facebook 广告库搜索](https://ecommercedataapi.com/tools/facebook-ad-library-search)
+- 中文文档：https://ecommercedataapi.com/docs · 定价：https://ecommercedataapi.com/pricing
