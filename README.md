@@ -49,7 +49,7 @@ Then run `/mcp` and complete browser authorization.
 
 ### MCP Tools
 
-Four discovery tools let an agent find and call any endpoint without bloating context:
+Five general tools let an agent find and call any endpoint, and check its own balance and call history, without bloating context:
 
 | Tool                     | Purpose                                              |
 | ------------------------ | ---------------------------------------------------- |
@@ -57,6 +57,7 @@ Four discovery tools let an agent find and call any endpoint without bloating co
 | `ecommerce_api_describe` | Read an endpoint's request schema and example        |
 | `ecommerce_api_call`     | Call an endpoint with a validated request            |
 | `ecommerce_account`      | Check the account and remaining credits (0 credits)  |
+| `ecommerce_usage`        | List recent calls with status, request ID, credits used (0 credits) |
 
 Every endpoint except image OCR (`POST /v1/tools/image-text`, REST-only) is also exposed as its own typed MCP tool (**200 business tools**), including `amazon_asin_detail`, `amazon_keyword_miner`, `amazon_sales_prediction_asin`, `amazon_traffic_keyword`, `amazon_review`, `walmart_products_search`, `tiktok_shop_products_search`, `meta_ads_search`, `alibaba_1688_products_search`, `social_youtube_videos_transcript`, and `social_instagram_hashtags_posts`. Full list: [API catalog](https://ecommercedataapi.com/en/docs/api-catalog).
 
@@ -75,6 +76,21 @@ Or install the Skill, the `ecomdata` CLI, and local stdio MCP in one step (macOS
 ```bash
 curl -fsSL https://ecommercedataapi.com/install.sh | bash
 ```
+
+Common `ecomdata` commands:
+
+```bash
+ecomdata login                         # sign in through the browser; the key is never printed
+ecomdata account                       # remaining credits and their expiry
+ecomdata usage --status error          # recent calls: status, request ID, latency, credits used (free)
+ecomdata api search "reverse ASIN keywords"
+ecomdata api describe <api-code>
+ecomdata api call <api-code> --json '{...}'
+ecomdata doctor                        # check the key, balance, network and catalog
+ecomdata update                        # update the CLI and Skill
+```
+
+Full reference: [CLI and local MCP](https://ecommercedataapi.com/en/docs/launcher).
 
 ## Examples
 
@@ -107,7 +123,7 @@ New accounts receive **5 free test calls** once the email is verified (current t
 
 ## 中文说明
 
-面向 AI Agent 与跨境开发者的多平台电商、广告库与社媒数据服务：共 **201 个接口**（**200 个独立 MCP 工具 + 4 个通用发现工具**），覆盖 **18 大平台**：
+面向 AI Agent 与跨境开发者的多平台电商、广告库与社媒数据服务：共 **201 个接口**（**200 个独立 MCP 工具 + 5 个通用工具**），覆盖 **18 大平台**：
 
 - **电商平台**：Amazon（58 接口 / 13 站点）、TikTok Shop 与广告/视频（29）、Walmart（13）、Shopee（12 / 8 站点）、1688 工厂货源（8）、Temu（8）、eBay（4）、Etsy（4）、AliExpress（3）、Shopify 独立站（3）、MercadoLibre 巴西（1）
 - **广告库与搜索**：Meta 广告库（4）、Google 搜索/购物/Lens/广告透明度/关键词/趋势（10）、全球外观专利图搜（2）
@@ -119,5 +135,6 @@ New accounts receive **5 free test calls** once the email is verified (current t
 - Claude Code 插件（含远程 MCP 与 Skill）：`/plugin install ecommerce-data-api --marketplace ecommercedataapi/ecommerce-data-api`
 - 仅添加 MCP：`claude mcp add --transport http ecommerce-data-api https://ecommercedataapi.com/mcp`
 - 安装 Agent Skill（v0.4.0）：`npx skills add ecommercedataapi/ecommerce-data-api --skill ecommerce-data-api`
+- 命令行：`curl -fsSL https://ecommercedataapi.com/install.sh | bash` 一步安装 Skill、`ecomdata` CLI 和本地 MCP；常用命令 `ecomdata account`（查余额）、`ecomdata usage --status error`（查最近失败的调用，免费）、`ecomdata doctor`（诊断）、`ecomdata update`（更新），详见 [CLI 与本地 MCP](https://ecommercedataapi.com/docs/launcher)
 - 免费在线工具：[亚马逊销量估算](https://ecommercedataapi.com/tools/amazon-sales-estimator) · [关键词搜索量查询](https://ecommercedataapi.com/tools/amazon-keyword-search-volume) · [ASIN 查询与批量提取](https://ecommercedataapi.com/tools/amazon-asin-lookup) · [Facebook 广告库搜索](https://ecommercedataapi.com/tools/facebook-ad-library-search)
 - 中文文档：https://ecommercedataapi.com/docs · 定价：https://ecommercedataapi.com/pricing
