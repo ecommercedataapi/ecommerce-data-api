@@ -1,7 +1,7 @@
 ---
 name: ecommerce-data-api
-version: 0.4.0
-description: Discover, inspect, and call Ecommerce Data API endpoints for Amazon product, keyword, traffic, market, TikTok Shop product, ad, creator, video and keyword suggestions, TikTok top videos and video comments, Walmart, Temu, Shopee and MercadoLibre product, keyword and category, Reddit and Quora voice of customer, Reddit comment search and communities, YouTube video, comment, transcript and channel, Instagram account, reel, tagged post, story, highlight, post, comment, hashtag and search, X (Twitter) post search, details, comments, profile, trends and communities, Google search results, autocomplete, Shopping listings, Lens image search, Google Ads Transparency, keyword volume and long-tail keywords, competitor site keywords and traffic, eBay listings and sold prices, Amazon offers, deals and best sellers, Meta Ad Library ads, AliExpress, Etsy and Shopify products and stores, design patents, 1688 supplier sourcing, and other ecommerce-data tasks. Prefer native Ecommerce Data API MCP tools when present; otherwise use the ecomdata CLI.
+version: 0.4.8
+description: Discover, inspect, and call Ecommerce Data API endpoints for Amazon product, keyword, traffic, market, TikTok Shop product, ad, creator, video and keyword suggestions, TikTok top videos and video comments, Walmart, Temu, Shopee and MercadoLibre product, keyword and category, Reddit and Quora voice of customer, Reddit comment search and communities, YouTube video, comment, transcript and channel, Instagram account, reel, tagged post, story, highlight, post, comment, hashtag and search, X (Twitter) post search, details, comments, profile, trends and communities, Google search results, autocomplete, Shopping listings, Lens image search, Google Ads Transparency, keyword volume and long-tail keywords, competitor site keywords and traffic, eBay listings and sold prices, Amazon offers, deals and best sellers, FBA fee calculation and rate cards for 13 Amazon marketplaces (free with an API key), Meta Ad Library ads, AliExpress, Etsy and Shopify products and stores, design patents, 1688 supplier sourcing, product image generation and editing, product video generation from a product image, and other ecommerce-data tasks. Prefer native Ecommerce Data API MCP tools when present; otherwise use the ecomdata CLI.
 ---
 
 # Ecommerce Data API
@@ -148,6 +148,26 @@ installation, authentication, diagnostics, updates, or removal.
 
 Read [references/usage.md](references/usage.md) when composing calls, handling
 errors, or integrating the API into a repository.
+
+## Product Video
+
+When the user wants a video for a product they picked, use
+the model's own tool, such as `tools_video_generate_happywan`, then poll
+`tools_video_job` (free). It is asynchronous and priced per second by model and
+resolution, so confirm model, resolution, length and cost first, always send an `idempotency_key`, and never invent the product image.
+Read [references/video.md](references/video.md) before the first video.
+
+## Product & Marketing Images
+
+When the user wants generated product scenes, posters, edits, or transparent
+PNG cutouts, use the model's own tool (`tools_image_generate_nano_banana_2`,
+`tools_image_generate_nano_banana_pro`, `tools_image_generate_gpt_image_2`,
+`tools_image_generate_seedream_5_5`, or `tools_image_generate_flux_3_image`),
+then poll `tools_image_job` (free). It is asynchronous and priced per image by
+model and resolution (2 to 132 Credits), so confirm model, resolution and cost
+first, always send an `idempotency_key`, and only pass real public HTTPS URLs
+in `image_urls`. Read [references/image.md](references/image.md) before the
+first image.
 
 ## November 2026 Data Upgrade
 

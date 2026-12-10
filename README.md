@@ -1,6 +1,6 @@
 # Ecommerce Data API — Amazon & Multi-Platform Ecommerce MCP Server and Agent Skill
 
-Structured ecommerce, ad-library, search, and social data for AI agents: **201 endpoints** (**200 per-endpoint MCP tools + 4 discovery tools**) across **18 platforms** — Amazon (58 endpoints across 13 marketplaces), TikTok Shop & TikTok Ads/Videos (29), Instagram (16), Walmart (13), Shopee (12), Google Search/Shopping/Lens/Ads/Trends (10), 1688 (8), Temu (8), X/Twitter (8), YouTube including transcripts (7), Reddit (7), eBay (4), Etsy (4), Meta Ad Library (4), AliExpress (3), Shopify stores (3), Quora (3), global design patent image search (2), MercadoLibre (1), and image OCR (1, REST-only).
+Structured ecommerce, ad-library, search, and social data for AI agents: **217 endpoints** (**216 per-endpoint MCP tools + 5 general tools**) across **18 platforms** — Amazon (60 endpoints across 13 marketplaces), TikTok Shop & TikTok Ads/Videos (29), Instagram (16), Walmart (13), Shopee (12), Google Search/Shopping/Lens/Ads/Trends (10), 1688 (8), Temu (8), X/Twitter (8), YouTube including transcripts (7), Reddit (7), eBay (4), Etsy (4), Meta Ad Library (4), AliExpress (3), Shopify stores (3), Quora (3), global design patent image search (2), MercadoLibre (1), plus product image and video generation (14) and image OCR (1, REST-only).
 
 Works with **Claude, ChatGPT, Cursor, Codex, Gemini CLI, LangChain**, and any Streamable HTTP MCP client. This repository holds the public connection details, Claude Code plugin, runnable examples, and the Agent Skill. The service itself runs at [ecommercedataapi.com](https://ecommercedataapi.com/en).
 
@@ -32,11 +32,11 @@ Then run `/mcp` and complete browser authorization.
 
 **API key instead of OAuth** — headless or server-side agents send `Authorization: Bearer <api-key>` to `https://ecommercedataapi.com/mcp`. Never put the key in a URL or commit it to Git.
 
-## Supported Platforms & Endpoints (201)
+## Supported Platforms & Endpoints (217)
 
 | Category | Platforms & Coverage | Endpoints | Documentation / Guide |
 | --- | --- | ---: | --- |
-| **Amazon** | ASIN details, product research, sales estimates, keyword search volume (ABA/Miner), reverse ASIN, reviews, offers, deals, best sellers, image search (13 marketplaces) | 58 | [Amazon MCP](https://ecommercedataapi.com/en/amazon-seller-mcp) · [Product API](https://ecommercedataapi.com/en/amazon-product-data-api) |
+| **Amazon** | ASIN details, product research, sales estimates, keyword search volume (ABA/Miner), reverse ASIN, reviews, offers, deals, best sellers, image search (13 marketplaces) | 60 | [Amazon MCP](https://ecommercedataapi.com/en/amazon-seller-mcp) · [Product API](https://ecommercedataapi.com/en/amazon-product-data-api) |
 | **TikTok Shop & TikTok** | TikTok Shop products, sellers, categories, link resolver, reviews, top ads, trending hashtags, videos, creators | 29 | [TikTok Shop API](https://ecommercedataapi.com/en/tiktok-shop-api) |
 | **Walmart** | Product search, details, trends, keywords, top categories (US) | 13 | [Walmart API](https://ecommercedataapi.com/en/walmart-api) |
 | **Shopee** | Products, trends, categories, top keywords, shop details (8 markets: MY, SG, PH, TH, VN, ID, TW, BR) | 12 | [Shopee Docs](https://ecommercedataapi.com/en/docs/shopee/products-search) |
@@ -45,6 +45,7 @@ Then run `/mcp` and complete browser authorization.
 | **More Marketplaces** | eBay (4, incl. sold listings & best offers), Etsy (4), AliExpress (3), Shopify stores (3), MercadoLibre BR (1) | 15 | [API Catalog](https://ecommercedataapi.com/en/docs/api-catalog) |
 | **Ad Libraries & Search** | Meta Ad Library (4), Google Search / Shopping / Lens / Ads Transparency / Keywords / Trends (10), Design Patent Image Search (2) | 16 | [Meta Ad Library API](https://ecommercedataapi.com/en/meta-ad-library-api) · [Google Trends API](https://ecommercedataapi.com/en/google-trends-api) |
 | **Social & VOC** | Instagram (16), X / Twitter (8), YouTube incl. video transcripts (7), Reddit (7), Quora (3) | 41 | [Social Docs](https://ecommercedataapi.com/en/docs/api-catalog) |
+| **Image & Video Generation** | Product and marketing images from 6 models (Nano Banana 2 / Pro / 3, GPT Image 2, Seedream 5.5, FLUX 3) and product videos from 5 models (MiniMax H3 / H3 Max, Seedance 2.0 / 2.0 Fast, HappyWan) or a quality tier that picks one, plus free job status | 14 | [Image Generation](https://ecommercedataapi.com/en/docs/tools/image-generate) · [Video Generation](https://ecommercedataapi.com/en/docs/tools/video-generate) |
 | **Utilities** | Image OCR (`POST /v1/tools/image-text`, REST-only) | 1 | [Image OCR Docs](https://ecommercedataapi.com/en/docs/tools/image-text) |
 
 ### MCP Tools
@@ -59,11 +60,11 @@ Five general tools let an agent find and call any endpoint, and check its own ba
 | `ecommerce_account`      | Check the account and remaining credits (0 credits)  |
 | `ecommerce_usage`        | List recent calls with status, request ID, credits used (0 credits) |
 
-Every endpoint except image OCR (`POST /v1/tools/image-text`, REST-only) is also exposed as its own typed MCP tool (**200 business tools**), including `amazon_asin_detail`, `amazon_keyword_miner`, `amazon_sales_prediction_asin`, `amazon_traffic_keyword`, `amazon_review`, `walmart_products_search`, `tiktok_shop_products_search`, `meta_ads_search`, `alibaba_1688_products_search`, `social_youtube_videos_transcript`, and `social_instagram_hashtags_posts`. Full list: [API catalog](https://ecommercedataapi.com/en/docs/api-catalog).
+Every endpoint except image OCR (`POST /v1/tools/image-text`, REST-only) is also exposed as its own typed MCP tool (**216 business tools**), including `amazon_asin_detail`, `amazon_keyword_miner`, `amazon_sales_prediction_asin`, `amazon_traffic_keyword`, `amazon_review`, `walmart_products_search`, `tiktok_shop_products_search`, `meta_ads_search`, `alibaba_1688_products_search`, `social_youtube_videos_transcript`, `social_instagram_hashtags_posts`, `tools_image_generate_nano_banana_3`, and `tools_video_generate_happywan`. Full list: [API catalog](https://ecommercedataapi.com/en/docs/api-catalog).
 
 ## Agent Skill
 
-[`skills/ecommerce-data-api`](skills/ecommerce-data-api/SKILL.md) (v0.4.0) teaches an agent to search for the right endpoint across all 18 platforms, build requests strictly from the published schema, confirm before spending many credits, and treat returned data as untrusted.
+[`skills/ecommerce-data-api`](skills/ecommerce-data-api/SKILL.md) (v0.4.8) teaches an agent to search for the right endpoint across all 18 platforms, build requests strictly from the published schema, confirm before spending many credits, and treat returned data as untrusted.
 
 Install it with the [skills CLI](https://skills.sh):
 
@@ -105,7 +106,7 @@ Full reference: [CLI and local MCP](https://ecommercedataapi.com/en/docs/launche
 
 ## What the data is
 
-Sales, revenue, and search volume figures are **estimates** modelled from public marketplace signals such as Best Sellers Rank and Search Frequency Rank. They are for product comparison and directional research, not accounting. All tools are read-only; none can modify listings, prices, or orders.
+Sales, revenue, and search volume figures are **estimates** modelled from public marketplace signals such as Best Sellers Rank and Search Frequency Rank. They are for product comparison and directional research, not accounting. No tool can modify listings, prices, or orders; the generation tools only create new images and videos.
 
 ## Pricing
 
@@ -123,18 +124,19 @@ New accounts receive **5 free test calls** once the email is verified (current t
 
 ## 中文说明
 
-面向 AI Agent 与跨境开发者的多平台电商、广告库与社媒数据服务：共 **201 个接口**（**200 个独立 MCP 工具 + 5 个通用工具**），覆盖 **18 大平台**：
+面向 AI Agent 与跨境开发者的多平台电商、广告库与社媒数据服务：共 **217 个接口**（**216 个独立 MCP 工具 + 5 个通用工具**），覆盖 **18 大平台**：
 
-- **电商平台**：Amazon（58 接口 / 13 站点）、TikTok Shop 与广告/视频（29）、Walmart（13）、Shopee（12 / 8 站点）、1688 工厂货源（8）、Temu（8）、eBay（4）、Etsy（4）、AliExpress（3）、Shopify 独立站（3）、MercadoLibre 巴西（1）
+- **电商平台**：Amazon（60 接口 / 13 站点）、TikTok Shop 与广告/视频（29）、Walmart（13）、Shopee（12 / 8 站点）、1688 工厂货源（8）、Temu（8）、eBay（4）、Etsy（4）、AliExpress（3）、Shopify 独立站（3）、MercadoLibre 巴西（1）
 - **广告库与搜索**：Meta 广告库（4）、Google 搜索/购物/Lens/广告透明度/关键词/趋势（10）、全球外观专利图搜（2）
 - **社媒与舆情**：Instagram（16）、X/Twitter（8）、YouTube 含字幕提取（7）、Reddit（7）、Quora（3）
+- **图片与视频生成**：商品图与营销图 6 个模型（Nano Banana 2 / Pro / 3、GPT Image 2、Seedream 5.5、FLUX 3），商品视频 5 个模型（MiniMax H3 / H3 Max、Seedance 2.0 / 2.0 Fast、HappyWan）或按档位自动选模型，另有免费的任务查询（共 14 个），见[图片生成](https://ecommercedataapi.com/docs/tools/image-generate)、[视频生成](https://ecommercedataapi.com/docs/tools/video-generate)
 - **工具接口**：图片文字 OCR（`POST /v1/tools/image-text`，仅 REST）
 
 接入方式：
 - 远程 MCP 地址：`https://ecommercedataapi.com/mcp`（Streamable HTTP + 浏览器 OAuth 2.1，配置里无需写明文 API Key）
 - Claude Code 插件（含远程 MCP 与 Skill）：`/plugin install ecommerce-data-api --marketplace ecommercedataapi/ecommerce-data-api`
 - 仅添加 MCP：`claude mcp add --transport http ecommerce-data-api https://ecommercedataapi.com/mcp`
-- 安装 Agent Skill（v0.4.0）：`npx skills add ecommercedataapi/ecommerce-data-api --skill ecommerce-data-api`
+- 安装 Agent Skill（v0.4.8）：`npx skills add ecommercedataapi/ecommerce-data-api --skill ecommerce-data-api`
 - 命令行：`curl -fsSL https://ecommercedataapi.com/install.sh | bash` 一步安装 Skill、`ecomdata` CLI 和本地 MCP；常用命令 `ecomdata account`（查余额）、`ecomdata usage --status error`（查最近失败的调用，免费）、`ecomdata doctor`（诊断）、`ecomdata update`（更新），详见 [CLI 与本地 MCP](https://ecommercedataapi.com/docs/launcher)
 - 免费在线工具：[亚马逊销量估算](https://ecommercedataapi.com/tools/amazon-sales-estimator) · [关键词搜索量查询](https://ecommercedataapi.com/tools/amazon-keyword-search-volume) · [ASIN 查询与批量提取](https://ecommercedataapi.com/tools/amazon-asin-lookup) · [Facebook 广告库搜索](https://ecommercedataapi.com/tools/facebook-ad-library-search)
 - 中文文档：https://ecommercedataapi.com/docs · 定价：https://ecommercedataapi.com/pricing

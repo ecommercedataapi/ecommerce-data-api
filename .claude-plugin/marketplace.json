@@ -1,6 +1,6 @@
 {
   "name": "ecommerce-data-api",
-  "description": "Amazon & multi-platform ecommerce data for Claude Code: 200+ MCP tools and Agent Skill",
+  "description": "Amazon & multi-platform ecommerce data for Claude Code: 220+ MCP tools and Agent Skill",
   "owner": {
     "name": "Ecommerce Data API",
     "url": "https://ecommercedataapi.com"
@@ -9,7 +9,7 @@
     {
       "name": "ecommerce-data-api",
       "source": "./plugins/ecommerce-data-api",
-      "description": "Amazon, Walmart, TikTok Shop, Meta Ad Library, 1688, Shopee, Temu, Google, and social data API for AI agents (200+ MCP tools)"
+      "description": "Amazon, Walmart, TikTok Shop, Meta Ad Library, 1688, Shopee, Temu, Google, and social data API for AI agents (220+ MCP tools)"
     }
   ]
 }

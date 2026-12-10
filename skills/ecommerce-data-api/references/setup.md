@@ -6,6 +6,7 @@
 ecomdata login
 ecomdata login --manual
 ecomdata account
+ecomdata usage --status error
 ecomdata doctor
 ecomdata skill install
 ecomdata update --check
@@ -36,6 +37,12 @@ key. `ecomdata mcp install --client <client>` adds it after a skipped install;
 `ecomdata mcp uninstall --client <client>` removes only that configuration; and
 `ecomdata mcp serve` is the local stdio server command used by the configured
 client.
+
+`ecomdata usage` lists the account's recent API calls, newest first, with
+status, `request_id`, latency and billed units. It is free and never returns
+request or response bodies. When a user reports a failed or unexpectedly billed
+call, run `ecomdata usage --status error` (or plain `ecomdata usage`) to find
+the matching `request_id` before asking them for details. Use `--limit` (up to 100) and `--page` to read further back; `occurred_at` is UTC.
 
 On macOS, interactive login stores the key in Keychain. Linux uses Secret
 Service when available. Automated `--api-key-stdin` login may use a private file

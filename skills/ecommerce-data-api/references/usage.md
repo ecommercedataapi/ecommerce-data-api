@@ -8,6 +8,9 @@ When the current client exposes native MCP, use these tools in order:
 2. `ecommerce_api_describe` to inspect the selected API schema and example.
 3. `ecommerce_api_call` to execute a validated request.
 4. `ecommerce_account` only when account or available Credits are needed.
+5. `ecommerce_usage` when the user asks about past calls: what was called,
+   which calls failed, how many credits a call charged, or a `request_id` to
+   report. It is free.
 
 If these tools are unavailable, use the equivalent `ecomdata api` CLI commands
 below. The tools can come from the local stdio MCP or the public remote `/mcp`
@@ -36,6 +39,21 @@ For larger JSON input, use:
 ```bash
 ecomdata api call <api-code> --file request.json
 ```
+
+## Request log
+
+`ecommerce_usage` reads the account's request log, newest first, with the same
+columns as the usage page: `occurred_at` (UTC), `endpoint`, `path`, `method`,
+`status`, `request_id`, `latency_ms`, `billable_units` and `api_key` (last four
+characters only). It never returns request or response bodies.
+
+- Arguments: `page` (default 1), `limit` (1-100, default 20) and `status`
+  (`all`, `success` or `error`). Use `status: "error"` to find failed calls.
+- `total` counts every matching call; page through only as far as the question
+  needs instead of reading the whole history.
+- Convert `occurred_at` to the user's time zone before showing it.
+- Without MCP, run the CLI equivalent with the same options:
+  `ecomdata usage [--page 1] [--limit 20] [--status all|success|error]`.
 
 ## Repository integration
 
