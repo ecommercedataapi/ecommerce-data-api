@@ -1,8 +1,12 @@
 # Ecommerce Data API — Amazon & Multi-Platform Ecommerce MCP Server and Agent Skill
 
+[![Ecommerce Data API MCP connector](https://glama.ai/mcp/connectors/com.ecommercedataapi/ecommerce-data-api/badges/score.svg)](https://glama.ai/mcp/connectors/com.ecommercedataapi/ecommerce-data-api)
+
 Structured ecommerce, ad-library, search, and social data for AI agents: **217 endpoints** (**216 per-endpoint MCP tools + 5 general tools**) across **18 platforms** — Amazon (60 endpoints across 13 marketplaces), TikTok Shop & TikTok Ads/Videos (29), Instagram (16), Walmart (13), Shopee (12), Google Search/Shopping/Lens/Ads/Trends (10), 1688 (8), Temu (8), X/Twitter (8), YouTube including transcripts (7), Reddit (7), eBay (4), Etsy (4), Meta Ad Library (4), AliExpress (3), Shopify stores (3), Quora (3), global design patent image search (2), MercadoLibre (1), plus product image and video generation (14) and image OCR (1, REST-only).
 
 Works with **Claude, ChatGPT, Cursor, Codex, Gemini CLI, LangChain**, and any Streamable HTTP MCP client. This repository holds the public connection details, Claude Code plugin, runnable examples, and the Agent Skill. The service itself runs at [ecommercedataapi.com](https://ecommercedataapi.com/en).
+
+Browse all tools, check the server quality score, or test the server online with [MCP Inspector](https://glama.ai/mcp/inspector) on our [Glama MCP connector listing](https://glama.ai/mcp/connectors/com.ecommercedataapi/ecommerce-data-api).
 
 ## Remote MCP
 
